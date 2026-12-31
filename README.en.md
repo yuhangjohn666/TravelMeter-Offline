@@ -4,7 +4,47 @@
 
 An Android 8.0+ speedometer and trip recorder for passengers. See ground speed, acceleration, ellipsoidal height and likely rail segments on a local vector map. No account or API key is required. The app requests no Internet permission. The app interface is in Simplified Chinese.
 
-![Emulated speed effects for car, train and plane](docs/screens/v073-modes.png)
+## For railfans and frequent travelers
+
+- **Identify tracks from the window.** Leaving Beijing South, which line runs alongside yours? Select 火车 (train), follow station names and bridge or tunnel alerts, then tap the location status for match confidence. Speed works beyond the mapped network.
+- **Explore before boarding.** Expand the map, open 线路 (lines) and search for 丰沙. Trace the route from Beijing Fengtai through Sanjiadian and Yanchi toward Guanting. Or search for S2 and tap 八达岭 (Badaling) to inspect nearby tracks.
+- **Revisit a ride.** Where did the train reach its peak speed? Did it slow down on a bridge? Compare the passage times with your speed chart and full track. Commuters and long-distance travelers can also save routes and journey times.
+
+## China rail layer · Beijing example
+
+Version 0.7.3 combines **710 catalog entries** across mainland conventional, high-speed, intercity and suburban rail, plus passenger rail in Hong Kong and Macao. This count includes segments, connectors, shared services and pending projects. Start at national scale for the main corridors. Zoom into Beijing or select a route to reveal short connections, stations and branches.
+
+### Offline build
+
+| Railway catalog | Beijing junctions | Live bridge alert |
+|:---:|:---:|:---:|
+| ![Railway catalog](docs/screens/offline-catalog.png) | ![Beijing junctions](docs/screens/offline-beijing.png) | ![Live bridge alert](docs/screens/offline-live.png) |
+
+These Android emulator screenshots show the public build. Explore local vector maps, search for stations and record journeys without a network connection. Select an image for the full-size view.
+
+### Adding an AMap basemap
+
+AMap provides road and place labels underneath TravelMeter’s local tracks and stations. **The public build is offline only.** See the [private integration guide](docs/maps.en.md).
+
+In Daxing, the Beijing–Shanghai conventional and high-speed lines are distinct. In contrast, the Beijing–Xiong’an intercity and Beijing–Hong Kong high-speed routes share some track. Two labels need not mean two sets of tracks. TravelMeter considers recent movement and heading, but a location on shared track cannot identify a specific train service.
+
+| Explore Beijing | Examples |
+|---|---|
+| Conventional | Fengtai–Shacheng, Beijing–Baotou, Beijing–Yuanping, Beijing–Guangzhou, Beijing–Shanghai and Beijing–Kowloon |
+| High-speed | Beijing to Zhangjiakou, Harbin, Shanghai, Guangzhou and Hong Kong |
+| Intercity | Beijing to Tianjin, Xiong’an, Tangshan and Binhai |
+| Suburban | S2, Sub-Center, Huairou–Miyun and Tongzhou–Miyun |
+| Junctions and test tracks | Beijing underground cross-city link, Xichang, Fengshuang, Northwest Ring and the Beijing railway test loop |
+
+## Revisit a Beijing–Tianjin intercity trip
+
+In this **simulated run**, the live view identifies the Liangshui River bridge. Save the journey and open the **2.83 km** entry in 历史旅程 (history) to see its **231.5 km/h** peak, timestamps and matched segments. Recording stopped on the bridge, so the exit time remains unconfirmed.
+
+| Saved journeys | Route and facilities | Inspect a sample |
+|:---:|:---:|:---:|
+| ![Saved journeys](docs/screens/offline-history.png) | ![Route and facilities](docs/screens/offline-detail.png) | ![Inspect a sample](docs/screens/offline-speed.png) |
+
+Open 数据分析 (analysis) and tap the descending part of the speed chart. The reading at **08:56:06** was **178.2 km/h**. Tap 原始值 for raw readings. Scroll down for [acceleration and GNSS ellipsoidal height](docs/screens/offline-height.png). Return to trip details for the full track or export GPX and CSV. These values illustrate the app and do not measure an actual train’s performance.
 
 ## Build and install
 
@@ -34,6 +74,8 @@ A dash means speed is unavailable. Network and cached locations give position co
 Tap the digits or 手动设速, enter the onboard display reading, adjust by ±1 or ±5 and tap 应用速度. The label 手动参考 identifies this reference. Automatic recovery takes three reliable satellite speed samples when enabled. Tap 恢复自动 to resume immediately. Manual notes never fill gaps or change measured distance, top speed or acceleration.
 
 ## Speed effects
+
+![Emulated speed effects for car, train and plane](docs/screens/v073-modes.png)
 
 Each threshold must be exceeded in km/h. A missing or low reading leaves a soft sky-blue glow. Streaks move left, accelerate and develop longer tails up to the final band.
 
