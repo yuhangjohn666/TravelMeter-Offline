@@ -1,2 +1,52 @@
-# TravelMeter-Offline
-TravelMeter — An offline Android GNSS speedometer with railway recognition, bridge &amp; tunnel detection, trip recording and dynamic speed effects. 纯离线交通测速、铁路识别、桥隧识别与旅程记录应用。
+# TravelMeter Offline
+
+**简体中文** · [English](README.en.md) · [自行接入地图 API](docs/maps.md) · [数据与许可](NOTICE.md)
+
+在火车上打开手机，查看当前地速、加速度、椭球高和最可能经过的铁路。支持 Android 8.0 及以上，无需账号或地图密钥。应用不申请联网权限。界面语言为简体中文。
+
+![三种模式的速度光晕，使用模拟定位录制](docs/screens/v073-modes.png)
+
+## 从源码安装
+
+用 Android Studio 打开仓库根目录，选择 JDK 17，安装 Android SDK Platform 35，等待 Gradle 同步后运行 app。也可以设置 ANDROID_HOME 后在终端构建。首次构建需要联网下载依赖。Windows 请把下方的 `./gradlew` 换成 `.\gradlew.bat`。
+
+```sh
+git clone https://github.com/yuhangjohn666/TravelMeter-Offline.git
+cd TravelMeter-Offline
+./gradlew :core:test :app:testDebugUnitTest :app:lintDebug :app:assembleDebug
+```
+
+安装 `app/build/outputs/apk/debug/app-debug.apk`。若已有相同包名但不同签名的应用，先导出需要保留的旅程，再考虑更改本地副本的 applicationId 并重新编译。卸载会删除应用数据。
+
+## 第一次出行
+
+1. **定位**　开启系统定位，点速度下方的定位状态，允许使用期间的精确位置。靠窗或到开阔处等待卫星信号。无需先开始旅程，也无需靠近铁路。点定位状态可查看坐标、精度、卫星数和匹配结果。
+2. **选择模式**　点顶部汽车、火车或飞机。飞机显示 GPS 地速，进入飞机模式实时地图自动拉远。启用自动切换时，汽车连续可靠地速超过 150 km/h 满 10 秒可切到火车，汽车或火车达到 500 km/h 满 10 秒可切到飞机。还需通过位移校验。手动参考不触发自动切换。
+3. **查看地图**　拖动浏览，双指缩放，点准星恢复跟随。底部第二个按钮切换横竖屏。展开地图后点「线路」搜索铁路或车站，如丰沙、S2。橙色虚线表示数据快照中的待开通区段，不参与匹配。平行线和共线区段可能无法区分。点击设施查看来源、类别和已有属性。
+4. **旅程记录**　点「开始旅程」，允许通知以便通过状态栏结束。点「结束旅程」保存到本机。点时钟进入「历史旅程」，打开某次记录查看全程、区段、桥隧和模式变化。在「数据分析」中点曲线读数，可切换原始值。
+5. **导出**　GPX 按定位断点分段，CSV 保留采样、原始速度、显示速度和过滤标记。文件含精确位置，请谨慎选择保存目录和分享对象。系统文件选择器可能提供云盘。
+6. **补充数据**　结束记录后，展开地图，打开「数据包」并导入 WGS84 GeoJSON FeatureCollection 或 GeoJSONL（每行一个 Feature，经度在前）。只会替换补充包，可恢复北京样例。内置铁路和历史旅程保持不变。
+
+## 隧道里如何设速
+
+读数为横线表示当前缺少可用速度。网络位置或上次位置只能辅助定位。手机支持时优先使用原生地速，乘以 3.6 换算为 km/h。位移估速单独标记。连续有效读数才显示加速度，GNSS 高度以 WGS84 椭球为基准。
+
+点速度数字或「手动设速」，输入车内显示的速度，可用 ±1、±5 微调。点「应用速度」后会显示「手动参考」。勾选自动恢复后，连续 3 次可靠卫星地速可恢复实测，也可点「恢复自动」。手动值独立记录，不填补定位缺口，不改变里程、最高速度或加速度。
+
+## 速度特效
+
+每列为严格超过才触发的地速阈值，单位 km/h。无读数或未超过第一档时保持浅蓝柔光。流星向左划过，速度和尾迹随档位变化，到最高档封顶。
+
+| 模式 | 流星 | 薰衣草紫 | 淡紫冰蓝 | 浅金晨光 | 银蓝长尾 |
+|---|---:|---:|---:|---:|---:|
+| 汽车 · Car | 60 | 80 | 95 | 105 | **115** |
+| 火车 · Train | 120 | 160 | 250 | 300 | **340** |
+| 飞机 · Plane | 290 | 300 | 340 | 380 | **800** |
+
+例如汽车模式输入 115.0 仍为浅金晨光，改为 115.1 即进入银蓝。可在静止时用手动设速预览。下图是相同模拟地速在三种模式下的表现。
+
+![118.5 km/h 同速对照](docs/screens/v073-same-speed.png)
+
+阈值见 [SpeedEffects.kt](app/src/main/kotlin/cn/travelmeter/SpeedEffects.kt)，渐变与流星见 [SpeedSky.kt](app/src/main/kotlin/cn/travelmeter/SpeedSky.kt)。特效不表示法定限速或实际飞行阶段。地理数据有时效和覆盖限制，请勿依赖本应用导航或作驾驶决策。
+
+原创代码采用 [MIT](LICENSE)。地图数据 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，按 ODbL 1.0 提供。其他来源见[许可说明](NOTICE.md)。
